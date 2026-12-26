@@ -97,15 +97,13 @@ const stepCount = async (count: number | null, env: Env): Promise<number> => {
  * @param request The incoming request.
  * @returns The query parameters.
  */
-const readQueryParams: (
-  request: WorkerRequest
-) => {
+const readQueryParams: (request: WorkerRequest) => {
   label: string;
   labelColor: string;
   color: string;
   style: StyleOption;
   scale: number;
-} = request => {
+} = (request) => {
   const { searchParams } = new URL(request.url);
   return {
     label: searchParams.get('label') || 'Views',
